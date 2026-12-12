@@ -14,9 +14,9 @@
  *  This is a static site: no data is sent or stored by the page.
  * ============================================================
  */
-const CONTACT_EMAIL = "";
-const CONTACT_PHONE = "";
-const WHATSAPP_NUMBER = "EDIT_WHATSAPP_NUMBER";
+const CONTACT_EMAIL = "shresearchwriting@gmail.com";
+const CONTACT_PHONE = "7253839035";
+const WHATSAPP_NUMBER = "917253839035";
 
 const header = document.querySelector(".site-header");
 const menuButton = document.querySelector(".menu-toggle");
@@ -122,7 +122,13 @@ if (CONTACT_EMAIL && emailDisplay) {
   emailDisplay.append(emailLink);
 }
 const phoneDisplay = document.querySelector("[data-phone-display]");
-if (CONTACT_PHONE && phoneDisplay) phoneDisplay.textContent = CONTACT_PHONE;
+if (CONTACT_PHONE && phoneDisplay) {
+  phoneDisplay.textContent = "";
+  const phoneLink = document.createElement("a");
+  phoneLink.href = `tel:+91${CONTACT_PHONE.replace(/\D/g, "")}`;
+  phoneLink.textContent = CONTACT_PHONE;
+  phoneDisplay.append(phoneLink);
+}
 
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
